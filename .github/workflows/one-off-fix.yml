@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: 22
       - name: Restore AGENT.md
-        run: base64 -d work/lockfix/agent.b64 | gunzip > AGENT.md
+        run: cat work/lockfix/agent1.b64 work/lockfix/agent2.b64 | base64 -d | gunzip > AGENT.md
       - name: Fix small typos
         run: |
           python3 - <<'PY'
