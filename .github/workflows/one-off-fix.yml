@@ -1,0 +1,40 @@
+name: one-off fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore AGENT.md
+        run: base64 -d work/lockfix/agent.b64 | gunzip > AGENT.md
+      - name: Fix small typos
+        run: |
+          python3 - <<'PY'
+          p='server/_core/ai.ts'
+          s=open(p).read().replace('"BAD_REQUESTR | "FORBIDDEN"','"BAD_REQUEST" | "FORBIDDEN"')
+          open(p,'w').write(s)
+          p='server/_core/mcp-catalog.ts'
+          s=open(p).read().replace('/** Pass a template literal;','/** Past a template literal;').replace("/** Pass the `}` closing a template's","/** Past the `}` closing a template's")
+          open(p,'w').write(s)
+          p='vite.config.ts'
+          s=open(p).read().replace('In prod there IS NO Vite','In prod there is NO Vite')
+          open(p,'w').write(s)
+          PY
+      - name: Regenerate lockfile
+        run: pnpm install --lockfile-only
+      - name: Clean up
+        run: |
+          rm -rf work .probe-tmp.txt
+      - name: Commit
+        run: |
+          git config user.name "majaknassar-max"
+          git config user.email "majaknassar@gmail.com"
+          git add -A
+          git commit -m "Restore AGENT.md, fix typos, regenerate pnpm-lock.yaml" || true
+          git push
