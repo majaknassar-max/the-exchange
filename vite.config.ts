@@ -5,7 +5,7 @@ import path from "node:path";
 
 // Dev model (DESIGN §5.1 / M1): Vite serves the SPA on PORT (default 3000) with
 // native HMR; API calls to /trpc and /app-storage are proxied to the Hono API
-// process (dev:api on API_PORT, default 3001). In prod there IS NO Vite — the
+// process (dev:api on API_PORT, default 3001). In prod there is NO Vite — the
 // single Hono process (dist/index.js) serves the built client from dist/public
 // AND the API. Keeping runtime fs to that one prod shim (server/_core/serve.ts)
 // is what keeps the template edge-portable (§5.7.3).

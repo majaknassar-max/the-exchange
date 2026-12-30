@@ -42,7 +42,7 @@ export class AiError extends Error {
  *  GATEWAY_TIMEOUT: the CDN in front of the live site replaces a 502 or 504
  *  with its own HTML page, and the page gets a JSON parse error instead. */
 export type AiPageErrorCode =
-  | "BAD_REQUESTR | "FORBIDDEN" | "TOO_MANY_REQUESTS" | "SERVICE_UNAVAILABLE" | "INTERNAL_SERVER_ERROR";
+  | "BAD_REQUEST" | "FORBIDDEN" | "TOO_MANY_REQUESTS" | "SERVICE_UNAVAILABLE" | "INTERNAL_SERVER_ERROR";
 
 const PAGE_MESSAGES: Record<AiPageErrorCode, string> = {
   BAD_REQUEST: "This request could not be processed.",

@@ -174,7 +174,7 @@ function skipString(src: string, i: number): number {
   return j;
 }
 
-/** Pass a template literal; ``i`` is just after its opening backtick. */
+/** Past a template literal; ``i`` is just after its opening backtick. */
 function skipTemplate(src: string, i: number): number {
   let j = i;
   while (j < src.length) {
@@ -187,7 +187,7 @@ function skipTemplate(src: string, i: number): number {
   return j;
 }
 
-/** Pass the `}` closing a template's `${`; ``i`` is just inside it. */
+/** Past the `}` closing a template's `${`; ``i`` is just inside it. */
 function skipInterpolation(src: string, i: number): number {
   let depth = 0;
   let j = i;
